@@ -35,7 +35,10 @@ forms appear only in academic citations.
 | Term | Definition |
 |---|---|
 | **Libbu (Kernel)** | The deterministic kernel: six primitives — session loop, context RAM, dispatch, capability check, spawn/reap, supervise. Knows nothing about sleep, incarnations or animas. Operates on processes and sessions. |
-| **Epishu (Agent)** | Any running agent: built-in or installed. |
+| **Kalam (Realm)** | One Libbu instance on one OS. Lives as a systemd slice: unit `libbu-kalam-<id>.slice` (parent `libbu.slice` is set by the unit name). Contains `libbu`, `subur/<svc>`, `awilu/incarnation-<id>`. From Sumerian *kalam*. |
+| **Epishu (Agent)** | Any running agent: built-in or installed. Umbrella for two classes: **Subur** (service) and **Awilu** (target). For a target agent the "soul + body" formula applies; a service agent has no Zi. |
+| **Subur (Servant)** | **Service agent.** `init`, `reu`, `adannu`, `capd`, `massaru`, `himem`, `llm-gateway`. No `anima` and no `zikru-zi`; `zikru-su` is allowed. Has a service identity and a minimal qatum. Lives on layer 4 with Libbu. From Akkadian *ṣuḫāru*. |
+| **Awilu (Person)** | **Target agent.** `anima` + body + incarnation. Has sleep, death and sale. Lives on layer 5. Opposite of Subur: it has a soul, not only a duty. From Akkadian *awīlum*. |
 | **Init** | Agent with PID 1. Reads Riksu, starts agents in order, holds the session. Restarted by the kernel if it dies. |
 | **Reu (Watchdog)** | Service agent that restarts failed services, except init and itself. From Akkadian "shepherd". |
 | **Adannu (Scheduler)** | Service agent that runs scheduled tasks. Sleep triggers: schedule, idle timeout, explicit command (`massaru sleep`). Context overflow does **not** trigger sleep. |
